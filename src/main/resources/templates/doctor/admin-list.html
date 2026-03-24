@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Manage Doctors</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Doctors</h2>
+        <a th:href="@{/admin/doctor/create}" class="btn btn-success">
+            + Add Doctor
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Specialty</th>
+                    <th>Department</th>
+                    <th width="180">Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="doctor : ${doctors}">
+                    <td th:text="${doctor.id}">1</td>
+
+                    <td>
+                        <img th:src="${doctor.image}"
+                             alt="Doctor"
+                             style="width:80px; height:80px; object-fit:cover; border-radius:8px;">
+                    </td>
+
+                    <td th:text="${doctor.name}">Name</td>
+                    <td th:text="${doctor.specialty}">Specialty</td>
+                    <td th:text="${doctor.department.name}">Department</td>
+
+                    <td>
+                        <a th:href="@{/admin/doctor/edit/{id}(id=${doctor.id})}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form th:action="@{/admin/doctor/delete/{id}(id=${doctor.id})}"
+                              method="post"
+                              style="display:inline-block;">
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Delete this doctor?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(doctors)}">
+                    <td colspan="6" class="text-center">No doctors found.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

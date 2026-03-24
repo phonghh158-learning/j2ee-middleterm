@@ -25,12 +25,27 @@ public class SecurityConfig {
         return authConfig.getAuthenticationManager();
     }
 
+//    @Bean
+//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+//        http
+//                .csrf(csrf -> csrf.disable())
+//                .authorizeHttpRequests(auth -> auth
+//                        .anyRequest().permitAll() //
+//                )
+//                .formLogin(withDefaults())
+//                .logout(withDefaults());
+//
+//        return http.build();
+//    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/products").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/products/**").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+        http
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/courses").permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/enroll/**").hasRole("PATIENT")
+                        .anyRequest().permitAll()
                 )
                 .formLogin(withDefaults())
                 .logout(withDefaults());
